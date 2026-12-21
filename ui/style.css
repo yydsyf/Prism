@@ -242,16 +242,15 @@ dialog .bar{min-height:68px}
 #busy>div{border-color:var(--ink)}
 ::view-transition-old(root){animation:none}
 @media(prefers-reduced-motion:no-preference){
- html:not(.keys) #save.flash:enabled:not(:hover)::before{content:"";position:absolute;inset:0;background:var(--signal);opacity:.45;z-index:-1;animation:done 380ms var(--both)}
+ html:not(.keys) #save.flash:enabled:not(:hover)::before{content:"";position:absolute;inset:0;background:currentColor;opacity:.18;z-index:-1;animation:done 380ms var(--both)}
  @keyframes done{from{transform:translateX(-101%)}to{transform:translateX(101%)}}
 }
 ::view-transition-new(root){animation:shutter 290ms var(--both)}
 @keyframes shutter{from{clip-path:polygon(102% 0,118% 0,100% 100%,100% 100%)}to{clip-path:polygon(0 0,118% 0,100% 100%,-18% 100%)}}
 @media(hover:hover) and (pointer:fine){
- button:enabled:not(.mode button,#repeat,.mini)::before{content:"";position:absolute;inset:0;background:var(--signal);transform:translateX(-101%);transition:transform 150ms var(--both);z-index:-1}
+ button:enabled:not(.mode button,#repeat,.mini)::before{content:"";position:absolute;inset:0;background:currentColor;opacity:.10;pointer-events:none;transform:translateX(-101%);transition:transform 150ms var(--both);z-index:-1}
  button:enabled:not(.mode button,#repeat,.mini):hover::before{transform:translateX(0);transition-duration:220ms}
- :is(#open,#compare,#save,#help,button.text,button.icon,.actions button,button):enabled:hover:not(.mode button,#repeat,.mini){color:var(--black)}
- #clear:enabled:hover::before,#purge:enabled:hover::before{background:#b3261e}
+ #clear:enabled:hover::before,#purge:enabled:hover::before{background:#b3261e;opacity:1}
  #clear:enabled:hover,#purge:enabled:hover{color:white!important}
  .mode button[aria-pressed=false]:hover{color:var(--ink)}
 
@@ -390,7 +389,6 @@ a.brand:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .mode span{background:var(--dir);transition:transform 235ms var(--both),background 200ms}
 .mode button[aria-pressed=true],.actions #run:enabled{color:#161616}
 .actions #run:enabled{background:var(--dir);transition:background-color 220ms}
-#run:enabled::before{background:rgba(255,255,255,.33)}
 #empty #postcard .piece,#empty #postcard .plate{transition:transform 360ms cubic-bezier(.52,0,.22,1)}
 html[data-direction=decode] #empty #postcard .piece{transform:translate(73px,20px)}
 html[data-direction=decode] #empty #postcard .piece>path{opacity:0}
