@@ -1,0 +1,252 @@
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+body{font-stretch:110%}
+#empty .paste,#empty h1{display:none}
+#empty{padding:0}
+#empty p{order:3;font-size:11px;margin:10px 0 0}
+#open{background:var(--signal);color:var(--black);height:44px}
+#open:active,.actions button:active:enabled{background:var(--ink);color:var(--panel)}
+#compare{transform:translateX(-50%);translate:none;bottom:10px;min-height:35px}
+#notice{bottom:74px;font-size:13px}
+#surface img{image-rendering:auto}
+#stage::before,#stage::after{opacity:.10}
+#busy{background-color:rgba(120,120,120,.65)}
+#busy>div{padding:14px 20px}
+#track{margin:12px 0}
+#busy #cancel{height:44px}
+dialog{max-height:89vh}
+#postcard{max-height:24vh}
+#postcard:active .piece{transform:translate(73px,20px)}
+#postcard:active .piece>path{opacity:0}
+#hint{min-width:32px;width:32px;height:44px}
+#repeat::before{inset:-10px -3px}
+#repeat{clip-path:none}
+#save{font-stretch:100%}
+#save.exporting{pointer-events:none;opacity:.6}
+.actions button:enabled::after{display:none}
+.preview.full{height:100vh;width:100vw}
+#surface:not([hidden]){background-color:var(--stage)}
+#info{font-size:10px;font-weight:600;font-stretch:100%;white-space:pre;line-height:1.55}
+#dragOut{width:auto;min-width:46px;height:36px;padding:0 8px;gap:4px;font-size:12px}
+#dragOut svg{width:10px}
+#dragOut span{display:inline}
+#dragOut:active{background:var(--signal);color:var(--black)}
+#dragOut:not([hidden])~#zoom{min-width:35px}
+#swap{font-size:0;gap:0}
+#help span{display:none}
+#help{min-height:38px;height:38px;min-width:40px;padding:0}
+#quality{height:32px}
+#sample svg{display:block}
+@media(max-width:799px) and (orientation:portrait), (max-width:619px){
+ :root{--header:51px;--outer:10px;--gap:10px;--pad:14px;--bar:50px;--control:44px}
+ .head{gap:2px}
+ .brand{font-size:16px;gap:7px}
+ .brand b{font-size:17px}
+ .brand svg{height:30px;width:30px}
+ main{height:calc(100vh - var(--header));min-height:590px;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:var(--gap);padding:var(--gap) 0}
+ .bar{min-height:var(--bar);gap:0}
+ .bar::before{width:34px;height:3px}
+ h2{font-size:15px;gap:1px}
+ h2 span{font-size:8px;letter-spacing:.12em}
+ .bar button{font-size:12px;padding:0 4px}
+ #stage{min-height:0}
+ #corners{inset:12px}
+ #corners b{height:14px;width:14px}
+ .preview{height:auto}
+ #postcard{width:clamp(160px,calc(88vh - 483px),300px);max-height:calc(100vh - 590px);margin-bottom:7px}
+ #empty p{font-size:10px;margin-top:8px}
+ #open{min-width:160px;font-size:14px}
+ footer{padding:0 5px;height:45px;gap:0}
+ footer button.icon,footer button.text{min-width:40px;padding:0}
+ footer button#sample{padding:0 9px}
+ footer .divider{display:none}
+ #zoom{font-size:11px;min-width:43px;padding:0}
+ .controls{padding:10px var(--pad) 13px;gap:10px;overflow:visible}
+ .settings{overflow:visible}
+ .algorithms{margin-top:-8px}
+ /* Match the standard settings so the tabs stay under the user's finger. */
+ #exclusiveBox{display:flex;flex-direction:column;justify-content:space-between;min-height:169px;padding:14px 0 8px}
+ #exclusiveBox p{margin:6px 0 9px;font-size:12px;min-height:44px}
+ #exclusiveBox div{padding-top:8px}
+ fieldset{gap:8px}
+ h3{font-size:13px}
+ .field{display:grid;grid-template-columns:95px 1fr;align-items:center}
+ .field h3,.field h3:has(.mini){margin:0;gap:0;white-space:nowrap}
+ .levels,.formats{gap:5px}
+ .levels button,.formats button,.mode button{padding:0 3px;font-size:13px;gap:5px}
+ .levels button{font-size:14px;font-stretch:106%}
+ .mode button svg{width:15px}
+ .repeat{height:34px}
+ .repeat>div{display:flex;align-items:center}
+ .repeat h3{min-width:95px}
+ .repeat p{font-size:11px;margin:0}
+ .output{padding-top:0;border-top:none}
+ #tip,#qualityBox{grid-column:1/-1;margin:7px 0 0;height:24px;min-height:24px;font-size:11px}
+ #qualityBox label{width:85px;color:var(--ink);font-weight:600}
+ #qualityBox{font-size:12px}
+ .actions{grid-template-columns:1fr 1fr;gap:8px}
+ .actions button{height:46px;font-size:14px;padding:0 4px;gap:6px;--cut:8px}
+ .actions button:disabled{background:var(--stage)}
+ .actions button svg{width:17px}
+ #save{font-size:13px}
+ #save:enabled{background:var(--ink);color:var(--panel)}
+ #save.ready:enabled{background:var(--signal);color:var(--black)}
+ .preview.full{height:100vh}
+}
+@media(max-width:360px){
+ #dragOut{padding:0 4px}
+ #info{font-size:9px}
+ :root{--outer:6px;--pad:10px}
+ .field{grid-template-columns:85px 1fr}
+ .field h3{font-size:12px}
+ #hint{min-width:22px}
+ .repeat h3{min-width:85px}
+ .formats small{font-size:10px}
+ #save{font-size:12px}
+ #zoom{min-width:37px}
+ footer button#minus,footer button#plus,footer button#fit,footer button#expand{min-width:35px}
+ #sample svg{display:none}
+}
+@media(max-height:755px) and (orientation:portrait){
+ :root{--gap:6px;--bar:46px}
+ .controls{padding-top:7px;padding-bottom:8px;gap:6px}
+ fieldset{gap:5px}
+ #exclusiveBox{min-height:163px}
+ #postcard{width:155px;max-height:clamp(36px,calc(100vh - 590px),85px)}
+ #empty p{display:none}
+}
+@media(max-height:670px) and (orientation:portrait){#postcard{display:none}}
+@media(min-width:620px) and (orientation:landscape){
+ :root{--header:48px;--bar:46px;--pad:10px;--gap:8px;--outer:9px;--control:42px}
+ .brand svg{width:28px;height:28px}
+ main{height:calc(100vh - var(--header));min-height:0;grid-template-columns:minmax(0,1fr) clamp(275px,39vw,370px);gap:var(--gap);padding:var(--gap) 0}
+ .preview{height:auto}
+ .bar{min-height:46px;gap:0}
+ h2{font-size:15px;gap:0}
+ h2 span{font-size:8px}
+ h3{font-size:13px}
+ .repeat p{font-size:11px}
+ .actions{grid-template-columns:1fr 1fr;gap:6px}
+ .actions button,#save{font-size:12px;padding:0 5px;gap:4px}
+ .actions button:disabled{background:var(--stage)}
+ footer{height:44px;padding:0}
+ #sample svg{display:none}
+ #postcard{width:225px;margin-bottom:10px}
+ #tip{font-size:11px}
+ #reset{padding-right:10px}
+ #hint{height:24px;min-height:24px}
+ .controls{gap:12px;overflow-y:auto}
+ .field h3:has(.mini){margin-top:0;margin-bottom:5px}
+ fieldset{gap:12px}
+ .output{padding-top:9px}
+ #empty p{display:none}
+}
+@media(max-height:490px) and (orientation:landscape){
+ #postcard{width:135px}
+ #restore{font-size:0;gap:0}
+ #sample{font-size:11px}
+ #stage{min-height:0}
+ footer .divider{display:none}
+ footer button.icon{min-width:32px}
+ .controls{padding-top:5px}
+ .levels,.formats{gap:5px}
+ .field{display:grid;grid-template-columns:75px 1fr;align-items:center}
+ .field h3{font-size:12px;margin:0;gap:0}
+ #hint{min-width:15px}
+ .field button{font-size:12px;padding:0 3px}
+ #tip,#qualityBox{grid-column:1/-1}
+ .repeat p,.formats small{display:none}
+ .output{border:none;padding:0}
+ .actions{position:sticky;bottom:-10px;background:var(--panel);padding:6px 0 10px}
+}
+@media(prefers-reduced-motion:reduce){#postcard:active .piece{transform:none}}
+
+/* Use the visible mobile viewport, including when browser bars are expanded. */
+@supports(height:100dvh){
+ main{height:calc(100dvh - var(--header))}
+ .preview.full{height:100dvh}
+ #postcard{max-height:clamp(40px,calc(100dvh - 610px),230px)}
+}
+@media(max-width:799px) and (orientation:portrait), (max-width:619px){
+ main{min-height:0;grid-template-rows:minmax(196px,1fr) auto}
+ .settings>.bar{height:38px;min-height:38px}
+ .settings h2 span{display:none}
+ .settings .bar button{height:36px;min-height:36px}
+ .actions{padding-bottom:env(safe-area-inset-bottom,0px)}
+}
+@media(max-height:700px) and (max-width:619px){
+ .controls{padding-block:6px 10px}
+ .controls,.controls fieldset{gap:6px}
+ .controls #options{display:contents}
+ .algorithms{margin-top:-5px}
+ .actions{order:1}
+ #repeatBox,#formatBox,#exclusiveBox{order:2}
+ main{grid-template-rows:minmax(196px,calc(100dvh - 310px)) auto;height:auto}
+ #exclusiveBox{min-height:0}
+ .settings .bar{border-bottom:0}
+}
+@media(max-height:700px) and (max-width:619px) and (orientation:portrait){
+ #postcard{display:block;width:150px;max-height:clamp(42px,calc(100dvh - 480px),115px)}
+}
+@media(min-width:620px) and (orientation:landscape){
+ .controls{overflow:hidden;min-height:0;gap:6px;padding-block:6px}
+ .controls fieldset{overflow-y:auto;min-height:0;padding:4px 0 8px;gap:7px;scrollbar-width:thin}
+ .actions{position:static;padding:0;flex:none}
+ #postcard{max-height:clamp(46px,calc(100dvh - 230px),180px)}
+ .field{grid-template-columns:88px 1fr}
+ .field h3{white-space:nowrap}
+ .settings>.bar{min-height:38px;height:38px}
+ .settings h2 span{display:none}
+}
+
+/* WebViews may draw navigation bars over the bottom of the layout viewport.
+   Keep actions in normal flow and leave room to scroll past the last control. */
+.touch-web{overscroll-behavior-y:auto}
+.touch-web .preview:not(.full) #surface:not(.pan-image){touch-action:pan-y pinch-zoom}
+[data-tool-size]{--gap:6px;--bar:46px}
+[data-tool-size=tall]{--gap:10px;--bar:50px}
+@media(max-width:799px) and (orientation:portrait), (max-width:619px){
+.touch-web main{display:flex;flex-direction:column;height:auto;min-height:0;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.touch-web .preview:not(.full){flex:none;height:clamp(196px,calc(var(--phone-height) - 410px),490px)}
+.touch-web .settings,.touch-web .controls{flex:none;overflow:visible}
+.touch-web .controls{padding-block:7px 8px;gap:6px}
+.touch-web .controls #options{display:flex;gap:8px}
+.touch-web #options>*{order:0}
+.touch-web .actions{padding:0}
+.touch-web #repeatBox,.touch-web #exclusiveBox{border-top:1px solid var(--rule);margin-top:4px;padding-top:10px;height:auto;min-height:0}
+.touch-web #repeatBox{min-height:44px}
+.touch-web #postcard{display:block;width:clamp(130px,44vw,250px);max-height:clamp(36px,calc(var(--phone-height) - 630px),190px)}
+.touch-web #empty p{display:block;margin-top:4px}
+.touch-web:not([data-tool-size=tall]) #empty p{display:none}
+.touch-web[data-tool-size=tall] .controls{padding-block:10px 13px}
+.touch-web[data-tool-size=short] .preview:not(.full){height:clamp(182px,calc(var(--phone-height) - 385px),320px)}
+.touch-web:is([data-tool-size=short],[data-tool-size=tiny]) .controls #options{gap:5px}
+.touch-web[data-tool-size=short] #postcard{max-height:clamp(28px,calc(var(--phone-height) - 570px),110px)}
+.touch-web[data-tool-size=tiny] #postcard{display:none}
+.touch-web[data-tool-size=tiny] .preview:not(.full){height:166px}
+ .touch-web #postcard:active .piece{transform:none}
+ .touch-web #postcard:active .piece>path{opacity:1}
+ .touch-web button:active:enabled:not(#compare){transform:none}
+}
+[data-tool-size] .algorithms{margin-top:-5px}
+[data-tool-size] .settings>.bar{border-bottom:1px solid var(--rule)}
+
+/* Only processed iOS web images opt in to the native image menu. */
+.touch-web #surface > img.ios-photo, .touch-web #photoPreview{
+ pointer-events:auto;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto
+}
+#photoBox{max-height:90dvh;overflow:auto}
+#photoBox article{padding:14px 18px 18px}
+#photoBox p{margin:0 0 12px;font-size:14px;line-height:1.6}
+#photoBox p:last-of-type{color:var(--secondary);font-size:13px}
+#photoPreview{display:block;width:auto;height:auto;max-width:100%;max-height:46vh;max-height:46dvh;margin:0 auto 14px}
+#photoDownload{width:100%;min-height:44px;background:var(--signal);color:var(--black)}
+
+/* Keep older mobile browsers animated without snapshotting the image. */
+@media(prefers-reduced-motion:no-preference){
+ .touch-web.theme-fade :is(body,header,.panel,.bar,#stage,#surface,footer,.actions,.field,.mode span,.algorithms,.brand){
+  transition:background-color 290ms var(--both),color 290ms var(--both),border-color 290ms var(--both)
+ }
+ .touch-web.theme-fade .mode span{transition:transform 235ms var(--both),background-color 290ms var(--both)}
+ .touch-web.theme-fade #theme svg{animation:theme-icon 290ms var(--out)}
+ @keyframes theme-icon{from{opacity:.3;transform:rotate(-45deg) scale(.85)}}
+}
