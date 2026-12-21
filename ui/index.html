@@ -14,7 +14,7 @@
 <path d="M0 0h48v37L37 48H0z" fill="#fffa00"/>
 <path d="M5 38 21 10h9L14 38zm13 0 5-9h6l-3-5 5-8 12 22z" fill="#161616"/>
 </svg>
-<b>PRISM</b>折光</div><span class="app-version">V1.2.4</span><div class="subtitle">图片混淆工具</div>
+<b>PRISM</b>折光</div><span class="app-version">V1.2.5</span><div class="subtitle">图片混淆工具</div>
  <span class="space"></span>
  <div class="offline"><i data-icon="shield"></i>离线运行</div>
  <button id="theme" class="icon" title="切换深色模式" aria-label="切换深色模式"><i data-icon="moon"></i></button>
@@ -30,7 +30,7 @@
 <main>
  <section class="panel preview">
   <div class="bar">
-   <h2><span>// IMAGE PREVIEW</span>图像预览</h2>
+   <div class="direction" role="status"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 7h8v8H7z"/><path d="M17 7h8v8h-8z"/><path d="M7 17h8v8H7z"/><path d="M17 17h8v8h-8z"/></svg><h2><span id="directionFlow"></span><b id="directionTitle"></b></h2></div>
    <span class="space"></span>
    <button id="swap" title="更换图片" class="text" hidden><i data-icon="folder"></i>更换图片</button>
    <button id="restore" class="text" disabled><i data-icon="undo"></i>还原原图</button>
@@ -164,7 +164,7 @@
     </div>
    </fieldset>
    <div class="actions">
-    <button id="run" class="primary"><i data-icon="unfold"></i><span>开始解混淆</span></button>
+    <button id="run" class="primary"><i data-icon="unfold"></i><span>还原为原图</span></button>
     <button id="save" disabled><i data-icon="download"></i>保存图片</button>
    </div>
   </div>

@@ -206,7 +206,7 @@ h2 span{font:700 10px/1.2 Saira,sans-serif;font-stretch:125%;letter-spacing:.14e
 .dark #stage::before,.dark #stage::after{filter:invert(1)}
 #stage:has(#surface:not([hidden]))::after,#stage:has(#surface:not([hidden]))::before{display:none}
 #postcard{width:clamp(245px,40vh,385px);height:auto;margin-bottom:19px;cursor:pointer}
-#postcard .piece,#postcard .plate{transition:transform 240ms var(--out)}
+
 #postcard .piece>path{transition:opacity 150ms var(--both)}
 h1{font-size:25px;font-weight:800;letter-spacing:0}
 #empty p{font-size:13px;font-weight:500}
@@ -253,9 +253,9 @@ dialog .bar{min-height:68px}
  #clear:enabled:hover::before,#purge:enabled:hover::before{background:#b3261e}
  #clear:enabled:hover,#purge:enabled:hover{color:white!important}
  .mode button[aria-pressed=false]:hover{color:var(--ink)}
- #empty:has(#postcard:hover,#open:hover) .piece>path{opacity:0}
- #empty:has(#postcard:hover,#open:hover) .piece{transform:translate(73px,20px)}
- #empty:has(#postcard:hover,#open:hover) .plate{transform:translateY(-4px)}
+
+
+
 }
 @media(max-height:810px){:root{--bar:64px;--gap:19px;--outer:28px}fieldset{gap:clamp(17px,2.9vh,24px)}h2{font-size:18px}}
 @media(max-height:730px){
@@ -372,3 +372,29 @@ a.brand:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 @media(max-width:349px){
  .head .brand b{display:none}
 }
+
+/* Keep the selected operation visible while viewing a photo. */
+
+:root{--dir:#58efbf}
+[data-direction=encode]{--dir:var(--signal)}
+.direction{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.direction svg{width:37px;height:37px;fill:#161616;stroke:none;background:var(--dir);transition:background .22s;flex:none}
+.direction b{font-weight:800;font-size:18px}.direction h2 #directionFlow{font-size:11px;letter-spacing:.03em;font-weight:550}
+.direction path{transition:transform 360ms cubic-bezier(.52,0,.22,1)}
+[data-direction=encode] .direction path:nth-child(1){transform:translate(-2px,-2px)}
+[data-direction=encode] .direction path:nth-child(2){transform:translate(2px,-1px) rotate(18deg);transform-origin:21px 11px}
+[data-direction=encode] .direction path:nth-child(3){transform:translate(-2px,2px) rotate(-13deg);transform-origin:11px 21px}
+[data-direction=encode] .direction path:nth-child(4){transform:translate(2px,2px)}
+.preview .bar::before{background:var(--dir);transition:background 220ms}
+.mode span{background:var(--dir);transition:transform 235ms var(--both),background 200ms}
+.mode button[aria-pressed=true],.actions #run:enabled{color:#161616}
+.actions #run:enabled{background:var(--dir);transition:background-color 220ms}
+#run:enabled::before{background:rgba(255,255,255,.33)}
+#empty #postcard .piece,#empty #postcard .plate{transition:transform 360ms cubic-bezier(.52,0,.22,1)}
+html[data-direction=decode] #empty #postcard .piece{transform:translate(73px,20px)}
+html[data-direction=decode] #empty #postcard .piece>path{opacity:0}
+html[data-direction=decode] #empty #postcard .plate{transform:translateY(-4px)}
+html[data-direction=encode] #empty #postcard :is(.piece,.plate){transform:none}
+html[data-direction=encode] #empty #postcard .piece>path{opacity:1}
+@media(max-width:600px){.direction{gap:6px}.direction svg{width:30px;height:30px}.direction b{font-size:15px}}
+@media(max-width:370px){#restore{font-size:0;gap:0}.direction svg{width:26px;height:26px}#run span{font-size:13px}}
