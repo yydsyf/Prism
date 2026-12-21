@@ -125,7 +125,8 @@
    <fieldset id="options">
     <div class="algorithms" role="group" aria-label="混淆算法">
      <button id="standard" aria-pressed="true">标准模式</button>
-     <button id="p1" aria-pressed="false">折光专属 <span>试验</span></button>
+     <button id="p1" aria-pressed="false">折光专属</button>
+     <button id="social" aria-pressed="false">社交分享</button>
     </div>
     <div class="field">
      <h3>处理模式</h3>
@@ -153,9 +154,9 @@
      <div id="qualityBox" hidden><label for="quality">图片质量</label><input type="range" min="10" max="100" value="100" id="quality"><output for="quality">100%</output></div>
     </div>
     <div id="p1Box" hidden>
-     <h3><b>P1</b>折光专属算法</h3>
+     <h3><b id="styleCode">P2</b><span id="styleName">棱阵</span><button class="text" id="switchStyle">切换旧版 P1</button></h3>
      <p id="p1Help"></p>
-     <div><strong>输出格式</strong><span>PNG　无损</span></div>
+     <div><strong>输出格式</strong><span id="outputType">PNG　无损</span></div>
     </div>
    </fieldset>
    <div class="actions">
