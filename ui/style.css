@@ -207,6 +207,7 @@ h2 span{font:700 10px/1.2 Saira,sans-serif;font-stretch:125%;letter-spacing:.14e
 #stage:has(#surface:not([hidden]))::after,#stage:has(#surface:not([hidden]))::before{display:none}
 #postcard{width:clamp(245px,40vh,385px);height:auto;margin-bottom:19px;cursor:pointer}
 
+#postcard .direction-accent{transition:fill 220ms var(--both)}
 #postcard .piece>path{transition:opacity 150ms var(--both)}
 h1{font-size:25px;font-weight:800;letter-spacing:0}
 #empty p{font-size:13px;font-weight:500}
