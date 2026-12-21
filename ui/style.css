@@ -399,3 +399,4 @@ html[data-direction=encode] #empty #postcard :is(.piece,.plate){transform:none}
 html[data-direction=encode] #empty #postcard .piece>path{opacity:1}
 @media(max-width:600px){.direction{gap:6px}.direction svg{width:30px;height:30px}.direction b{font-size:15px}}
 @media(max-width:370px){#restore{font-size:0;gap:0}.direction svg{width:26px;height:26px}#run span{font-size:13px}}
+button#autoLevel{font-size:13px;padding:0 2px} .levels:has(#autoLevel:not([hidden])){gap:5px} .levels button.suggested{box-shadow:inset 0 0 0 2px var(--dir)}
