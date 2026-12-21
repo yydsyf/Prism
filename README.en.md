@@ -45,3 +45,5 @@ Download and extract this repository, then open [ui/index.html](ui/index.html) i
 When [reporting an issue](https://github.com/yydsyf/Prism/issues/new/choose), include your PRISM version, operating system or browser, steps to reproduce the problem, and what you expected to happen. Please keep private images and personal information out of public reports.
 
 Standard mode draws on [the image scrambling tool by Gascy and ctnBobong32](https://gascy37.github.io/grimenc/) for compatibility. The Saira typeface is distributed under the [SIL Open Font License](assets/Saira-OFL.txt).
+
+PRISM’s interface was designed with [hhikr’s endfield-ui skill](https://github.com/hhikr/endfield-ui-skill), inspired by the visual style of *Arknights: Endfield*. The skill is licensed under [PolyForm Noncommercial 1.0.0](https://github.com/hhikr/endfield-ui-skill/blob/HEAD/LICENSE).

@@ -42,3 +42,5 @@
 [提交问题](https://github.com/yydsyf/Prism/issues/new/choose)时，请附上版本、系统、操作步骤和期望结果。请勿公开上传私人图片或个人信息。
 
 标准模式兼容性参考 [Gascy、ctnBobong32 的图片混淆工具](https://gascy37.github.io/grimenc/)。Saira 字体按 [SIL Open Font License](assets/Saira-OFL.txt) 分发。
+
+折光的界面设计使用了 [hhikr 的「终末地风味 UI」设计技能（endfield-ui）](https://github.com/hhikr/endfield-ui-skill)，视觉灵感来自《明日方舟：终末地》。该技能采用 [PolyForm Noncommercial 1.0.0 许可](https://github.com/hhikr/endfield-ui-skill/blob/HEAD/LICENSE)。
