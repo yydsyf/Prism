@@ -338,3 +338,14 @@ dialog .bar{min-height:68px}
 
 a.brand{color:inherit;text-decoration:none;min-height:44px}
 a.brand:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+
+#passwordForm{padding:18px var(--pad) var(--pad)}
+#passNote{color:var(--secondary);margin:0 0 15px;line-height:1.7}
+#passwordForm label{display:block;font-weight:650;margin-top:12px}
+#passwordForm input{display:block;background:var(--stage);border:1px solid var(--edge);border-radius:0;color:var(--ink);width:100%;padding:0 12px;height:44px;font-size:16px;user-select:text;margin-top:6px}
+#passwordForm input:focus{outline:none;border-color:var(--ink);box-shadow:inset 4px 0 var(--signal)}
+#passHint{min-height:34px;padding:6px 0;font-size:13px;color:#ad3423}
+.dark #passHint{color:#ff9d8d}
+#passOK{background:var(--signal);color:#161616;min-width:140px}
+#passwordForm button{min-height:44px}
+#passwordBox{max-height:88vh;max-height:88dvh;overflow:auto}
