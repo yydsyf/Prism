@@ -1,0 +1,18 @@
+<style>
+.app-version{position:relative;cursor:pointer;padding:14px 3px}
+.app-version.new:after{content:"";position:absolute;top:6px;right:0;border-radius:50%;width:6px;height:6px;background:#19cf99}
+#apkBox{width:min(380px,92vw)}
+#apkBox .bar:before{background:#58efbf}
+#apkBox article{padding:18px 20px 22px}
+#apkState{font-weight:700;font-size:18px;line-height:1.5}
+#apkHint{line-height:1.7;color:var(--secondary);font-size:14px;margin:8px 0 20px}
+#apkBox .row{gap:10px}
+#apkBox .row button{height:44px;flex:1;font-size:14px}
+#apkAction:enabled{background:#58efbf;color:#161616}
+</style>
+<dialog id="apkBox" aria-labelledby="apkTitle">
+ <div class="bar"><h2 id="apkTitle"><span>// ANDROID</span>软件更新</h2>
+ <button class="icon close" aria-label="关闭" id="apkClose">✕</button></div>
+ <article><div id="apkState" role="status">检查新版本</div><p id="apkHint"></p>
+ <div class="row"><button id="apkLater">关闭</button><button id="apkAction">检查更新</button></div></article>
+</dialog>

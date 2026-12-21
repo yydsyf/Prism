@@ -250,4 +250,7 @@ dialog{max-height:89vh}
  .touch-web.theme-fade #theme svg{animation:theme-icon 290ms var(--out)}
  @keyframes theme-icon{from{opacity:.3;transform:rotate(-45deg) scale(.85)}}
 }
+#strengthBox h3{min-width:0}
+#strengthLabel{min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.25}
+#strengthBox #hint{flex-shrink:1}
 @media(max-width:360px){#strengthLabel{font-size:11px}#strengthBox .levels{gap:3px}}

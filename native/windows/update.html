@@ -1,0 +1,84 @@
+<style>
+[data-desktop-theme] .app-version{position:relative;cursor:pointer;app-region:no-drag;-webkit-app-region:no-drag;padding:8px 0;transition:color .16s}
+.app-version:hover,.app-version:focus-visible{color:var(--ink)}
+.app-version.available:after{content:"";position:absolute;right:-7px;top:3px;width:6px;height:6px;background:#20cd93;border-radius:50%}
+#updateBox{width:min(440px,92vw)}
+#updateBox .bar:before{background:#58efbf}
+#updateBox article{padding:22px 24px;line-height:1.7}
+#updateState{font-size:18px;font-weight:750;line-height:1.45;margin:0}
+#updateNotes{color:var(--secondary);font-size:14px;margin:10px 0 18px;white-space:pre-line;overflow-wrap:anywhere}
+#updateOption{border-top:1px solid var(--rule);padding-top:14px;display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer}
+#updateOption input{accent-color:#16ae80;width:16px;height:16px;margin:0}
+#updateBox small{display:block;font-size:12px;line-height:1.65;color:var(--muted);margin:6px 0 20px}
+#updateBox .row{gap:12px}
+#updateBox .row button{flex:1;font-size:14px;height:42px}
+#updateGo:enabled{background:#58efbf;color:#161616}
+#updateWarn{margin:12px 0 16px;padding:10px 12px;border-left:3px solid #ffb136;background:var(--hover);font-size:13px}
+</style>
+<dialog id="updateBox" aria-labelledby="updateTitle">
+ <div class="bar"><h2 id="updateTitle"><span>// WINDOWS</span>软件更新</h2><button class="icon" aria-label="关闭" id="updateClose">✕</button></div>
+ <article>
+  <p id="updateState" role="status"></p><p id="updateNotes"></p>
+  <label id="updateOption"><input type="checkbox" id="updateEnabled">启动时自动检查并下载新版本</label>
+  <small>每 24 小时自动检查一次，失败时下次启动重试。仅访问折光官网获取更新，图片始终由本机处理。</small>
+  <div id="updateWarn" hidden></div>
+  <div class="row"><button id="updateLater">关闭</button><button id="updateGo">检查更新</button></div>
+ </article>
+</dialog>
+<script>
+(()=>{
+ const badge=document.querySelector('.app-version'),box=$('updateBox'),go=$('updateGo'),later=$('updateLater'),auto=$('updateEnabled'),warn=$('updateWarn');
+ const send=v=>window.chrome.webview.postMessage('update:'+v);
+ const currentVersion=badge.textContent;
+ let state='idle',next='',pending=false;
+ badge.tabIndex=0;badge.setAttribute('role','button');badge.title='检查更新与自动更新设置';
+ const offline=document.querySelector('.offline');
+ if(offline)offline.lastChild.nodeValue='本地处理';
+ function open(){
+  if(box.open)return;
+  if(busy||exportingFile||document.querySelector('dialog[open]')){if(next)pending=true;return}
+  pending=false;warn.hidden=true;box.showModal();later.focus()
+ }
+ badge.onmousedown=e=>e.stopPropagation();
+ badge.onclick=open;
+ badge.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}};
+ function offer(){
+  if(!pending||!next)return;
+  if(document.hidden||busy||exportingFile||current||document.querySelector('dialog[open]')){
+   if(current&&!busy&&!exportingFile){pending=false;notify('新版已下载，点击顶部版本号可重启更新');return}
+   setTimeout(offer,1200);return
+  }
+  open()
+ }
+ window.chrome.webview.addEventListener('message',({data:m})=>{
+  if(!m||m.type!=='update')return;
+  state=m.state;next=m.version;
+  const applying=state==='installing';
+  const working=applying||state==='checking'||state==='loading';
+  badge.classList.toggle('available',!!next);
+  badge.title=next?'新版 V'+next+' 已就绪，点击查看':'检查更新与自动更新设置';
+  auto.checked=m.enabled;auto.disabled=working;
+  later.disabled=$('updateClose').disabled=applying;
+  later.textContent=next?'稍后重启':'关闭';
+  go.disabled=working;go.textContent=applying?'正在重启…':next?'立即重启':'检查更新';
+  const texts={idle:'Windows 版更新',checking:'正在检查新版本…',loading:'正在下载并验证新版本…',current:'已是最新版本',ready:'新版已就绪',failed:'暂时无法确认新版本',installing:'正在启动新版折光…',restartFailed:'未能确认新版启动'};
+  $('updateState').textContent=texts[state];
+  $('updateNotes').textContent=next?currentVersion+'  →  V'+next+'\n'+m.notes:state==='failed'?'请检查网络或稍后再试，当前版本可继续使用。':'当前版本　'+currentVersion;
+  if(state==='restartFailed')$('updateNotes').textContent='请检查安装目录是否可写、是否开了多个折光窗口。当前窗口仍可继续使用。';
+  if(m.prompt&&!box.open){pending=true;offer()}
+ });
+ box.oncancel=e=>{if(state==='installing')e.preventDefault()};
+ later.onclick=$('updateClose').onclick=()=>{if(state!=='installing')box.close()};
+ auto.onchange=()=>send(auto.checked?'on':'off');
+ go.onclick=()=>{
+  if(!next){send('check');return}
+  if(busy||exportingFile){warn.hidden=false;warn.textContent='请等待图片处理和导出完成。';return}
+  if(current&&current!==original&&go.textContent!=='确认重启'){
+   warn.hidden=false;warn.textContent='重启会清空当前结果。若尚未保存，请点「稍后重启」先保存图片。';go.textContent='确认重启';return
+  }
+  go.disabled=true;send('restart')
+ };
+ box.onclose=()=>{warn.hidden=true;if(next)go.textContent='立即重启'};
+ send('init')
+})();
+</script>
