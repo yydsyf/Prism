@@ -224,7 +224,7 @@ h1{font-size:25px;font-weight:800;letter-spacing:0}
 h3{font-size:15px;font-weight:700}
 #repeat{width:45px;height:23px;justify-content:flex-start;padding:3px;border:1px solid var(--edge);--cut:0px}
 #repeat span{background:var(--secondary);height:15px;width:16px;transition:transform 180ms var(--both)}
-#repeat[aria-checked=true]{background:var(--signal);border-color:var(--black)}
+#repeat[aria-checked=true]{background:var(--dir);border-color:var(--black)}
 #repeat[aria-checked=true] span{transform:translateX(21px);background:var(--black)}
 #quality{accent-color:var(--ink)}
 .actions button{font-size:16px;font-weight:700;--cut:12px}

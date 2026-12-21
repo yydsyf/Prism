@@ -2,6 +2,10 @@
 
 按官网统一后的编号整理。点击版本号查看当时的界面源码。
 
+## [1.2.9](https://github.com/yydsyf/Prism/tree/v1.2.9/ui)　连续处理开关
+
+开启连续处理后，开关随处理方向变色。解混淆显示亮绿，混淆显示黄色。
+
 ## [1.2.8](https://github.com/yydsyf/Prism/tree/v1.2.8/ui)　Windows 顶栏
 
 修复窗口右上角绿色线条局部变细的问题，三段色条保持等高。
