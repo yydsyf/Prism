@@ -116,7 +116,7 @@ fieldset{margin:0;border:0;padding:0;min-width:0;display:flex;flex-direction:col
 .mode.alt span{transform:translateX(100%)}
 .mode button{flex:1;height:100%;position:relative;color:var(--muted);background:none;border:0;font-weight:600}
 .mode button[aria-pressed=true]{color:var(--panel)}
-.levels,.formats{gap:9px}
+.levels,.formats{gap:9px;--signal:var(--dir)}
 .levels button,.formats button{flex:1}
 .levels button{font-size:16px;font-weight:700}
 .formats button{font-weight:600;gap:7px}
@@ -380,10 +380,10 @@ a.brand:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .direction{display:flex;align-items:center;gap:10px;white-space:nowrap}
 .direction svg{width:37px;height:37px;fill:#161616;stroke:none;background:var(--dir);transition:background .22s;flex:none}
 .direction b{font-weight:800;font-size:18px}.direction h2 #directionFlow{font-size:11px;letter-spacing:.03em;font-weight:550}
-.direction path{transition:transform 360ms cubic-bezier(.52,0,.22,1)}
+.direction path{transform-box:fill-box;transform-origin:center;transform:translate(0,0) rotate(0deg);transition:transform 360ms cubic-bezier(.52,0,.22,1)}
 [data-direction=encode] .direction path:nth-child(1){transform:translate(-2px,-2px)}
-[data-direction=encode] .direction path:nth-child(2){transform:translate(2px,-1px) rotate(18deg);transform-origin:21px 11px}
-[data-direction=encode] .direction path:nth-child(3){transform:translate(-2px,2px) rotate(-13deg);transform-origin:11px 21px}
+[data-direction=encode] .direction path:nth-child(2){transform:translate(2px,-1px) rotate(18deg)}
+[data-direction=encode] .direction path:nth-child(3){transform:translate(-2px,2px) rotate(-13deg)}
 [data-direction=encode] .direction path:nth-child(4){transform:translate(2px,2px)}
 .preview .bar::before{background:var(--dir);transition:background 220ms}
 .mode span{background:var(--dir);transition:transform 235ms var(--both),background 200ms}
