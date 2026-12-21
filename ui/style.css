@@ -349,3 +349,15 @@ a.brand:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 #passOK{background:var(--signal);color:#161616;min-width:140px}
 #passwordForm button{min-height:44px}
 #passwordBox{max-height:88vh;max-height:88dvh;overflow:auto}
+
+.app-version{
+ flex:none;white-space:nowrap;line-height:1;font-size:12px;font-weight:650;
+ color:var(--muted);letter-spacing:.045em;font-variant-numeric:tabular-nums;
+ margin-inline-start:1px;align-self:center;
+}
+@media(max-width:799px){
+ .app-version{font-size:11px;margin-inline-start:5px;letter-spacing:.02em}
+}
+@media(max-width:349px){
+ .head .brand b{display:none}
+}
