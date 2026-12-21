@@ -1,5 +1,7 @@
 # <img src="assets/mark.svg" width="32" alt=""> 折光 PRISM
 
+**简体中文** · [English](README.en.md)
+
 在本机打乱图片，或将混淆图还原。支持 Windows、Android 和手机浏览器，处理图片无需上传。
 
 **[在线使用](https://prismimg.cn/tool.html)　·　[Windows 下载](https://prismimg.cn/download/prism.exe)　·　[Android 下载](https://prismimg.cn/download/prism.apk)　·　[观看演示](https://www.bilibili.com/video/BV1kCUxzUEPD)**
