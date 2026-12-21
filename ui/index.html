@@ -123,6 +123,10 @@
   </div>
   <div class="controls">
    <fieldset id="options">
+    <div class="algorithms" role="group" aria-label="混淆算法">
+     <button id="standard" aria-pressed="true">标准模式</button>
+     <button id="p1" aria-pressed="false">折光专属 <span>试验</span></button>
+    </div>
     <div class="field">
      <h3>处理模式</h3>
      <div class="mode">
@@ -131,15 +135,15 @@
       <button id="encode" aria-pressed="false"><i data-icon="shuffle"></i>混淆</button>
      </div>
     </div>
-    <div class="field">
+    <div class="field" id="strengthBox">
      <h3><span id="strengthLabel">解混淆强度</span><button class="mini" id="hint" title="如何选择强度？" aria-label="如何选择强度？"><i data-icon="help"></i></button></h3>
      <div class="levels"><button>0.5</button><button aria-pressed="true">1.0</button><button>1.5</button><button>2.0</button></div>
     </div>
-    <div class="repeat">
+    <div class="repeat" id="repeatBox">
       <div><h3><label for="repeat">连续处理</label></h3><p>在上一次的结果上重复操作</p></div>
       <button id="repeat" role="switch" aria-checked="false" aria-label="连续处理"><span></span></button>
     </div>
-    <div class="field output">
+    <div class="field output" id="formatBox">
      <h3>输出格式</h3>
      <div class="formats">
       <button id="png" aria-pressed="true">PNG <small>无损</small></button>
@@ -147,6 +151,11 @@
      </div>
      <p id="tip"><i data-icon="info"></i>建议使用 PNG，避免压缩影响还原效果。</p>
      <div id="qualityBox" hidden><label for="quality">图片质量</label><input type="range" min="10" max="100" value="100" id="quality"><output for="quality">100%</output></div>
+    </div>
+    <div id="p1Box" hidden>
+     <h3><b>P1</b>折光专属算法</h3>
+     <p id="p1Help"></p>
+     <div><strong>输出格式</strong><span>PNG　无损</span></div>
     </div>
    </fieldset>
    <div class="actions">

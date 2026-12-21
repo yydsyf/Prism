@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>折光 PRISM · 界面预览</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="mobile.css" media="(max-width:799px)">
+</head>
+<body>
+<header>
+ <div class="head">
+ <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<path d="M0 0h48v37L37 48H0z" fill="#fffa00"/>
+<path d="M5 38 21 10h9L14 38zm13 0 5-9h6l-3-5 5-8 12 22z" fill="#161616"/>
+</svg>
+<b>PRISM</b>折光</div><div class="subtitle">图片混淆工具</div>
+ <span class="space"></span>
+ <div class="offline"><i data-icon="shield"></i>离线运行</div>
+ <button id="theme" class="icon" title="切换深色模式" aria-label="切换深色模式"><i data-icon="moon"></i></button>
+ <button id="logs" class="icon" title="错误记录" aria-label="错误记录"><i data-icon="log"></i><b hidden></b></button>
+ <button id="help" aria-label="使用说明" class="text"><i data-icon="help"></i><span>使用说明</span></button>
+ </div>
+</header>
+<main>
+ <section class="panel preview">
+  <div class="bar">
+   <h2><span>// IMAGE PREVIEW</span>图像预览</h2>
+   <span class="space"></span>
+   <button id="swap" title="更换图片" class="text" hidden><i data-icon="folder"></i>更换图片</button>
+   <button id="restore" class="text" disabled><i data-icon="undo"></i>还原原图</button>
+   <div class="divider"></div>
+   <button id="clear" class="icon" disabled title="清除图片" aria-label="清除图片"><i data-icon="trash"></i></button>
+  </div>
+  <div id="stage">
+   <div id="corners"><b></b><b></b><b></b><b></b></div>
+   <div id="empty">
+    <svg id="postcard" viewBox="0 0 376 224" width="376" height="224" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+ <pattern id="lines" patternUnits="userSpaceOnUse" width="5" height="5"><path d="M1 0v5" stroke="currentColor" stroke-width=".8"/></pattern>
+ <pattern id="dots" patternUnits="userSpaceOnUse" width="4" height="4"><rect x="1" y="1" width="1" height="1" fill="#161616"/></pattern>
+ <g id="peak">
+  <rect width="108" height="108" fill="#f4f4f2"/>
+  <path fill="url(#dots)" opacity=".35" d="M0 8h108v70H0z"/>
+  <circle cx="72" cy="34" r="21" fill="var(--signal)"/>
+  <path fill="#b7b7b2" d="M0 74 29 42l8 8 4-3 19 19 9-10 7 3 24-24 8 7v66H0z"/>
+  <path fill="#656562" d="M0 61 24 44 48 66 60 69 83 47 108 78v30H0z"/>
+  <path fill="#161616" d="M0 88 20 68 43 72 61 83 92 60 108 69v39H0z"/>
+  <path d="M0 92 20 74l21 4 20 13 33-23 14 7M0 98 20 81l19 3 22 14 34-23 13 6M0 104l21-16 17 3 23 14 34-23 13 6" fill="none" stroke="#777" stroke-width=".65"/>
+  <path fill="none" stroke="#171717" stroke-width="1" d="M0 0h108v108H0z"/>
+ </g>
+ <clipPath id="mainImg"><path d="M0 0H108V108H0V72H36V36H0Z"/></clipPath>
+ <clipPath id="block"><rect y="36" width="36" height="36"/></clipPath>
+</defs>
+<g fill="none" stroke="currentColor" stroke-width=".9">
+ <path opacity=".46" stroke-dasharray="3 4" d="M188 10v206M80 69v92M296 69v92M47 79l259 138M329 79 70 217M55 145 274 27M321 145 102 27"/>
+ <path opacity=".34" d="M56 143 188 214 320 143M66 147l-9 5m252-4 10 5M188 214v8M70 104l118-63 118 63"/>
+ <path d="M80 141 188 83l108 58-108 58z" fill="var(--stage)" stroke-width="1.2"/>
+ <path d="M90 141 188 88l98 53-98 53Z" fill="url(#lines)" opacity=".45"/>
+ <path d="M80 109 188 51l108 58-108 58z" fill="var(--stage)" stroke-width="1.2"/>
+ <path d="m80 109 108 58 108-58v5l-108 58-108-58Z" fill="currentColor"/>
+ <path d="M117 89 225 147M151 70 259 129M117 129 225 70M151 147 259 89"/>
+ <path d="m116 128 36 20 36-20-36-19z" fill="var(--signal)" stroke="#161616"/>
+ <path d="M14 108h33l19 10m248-47 14-8h33" stroke-width="1"/>
+ <path d="M13 106h4v4h-4zM359 61h4v4h-4z" fill="currentColor"/>
+</g>
+<g class="plate">
+ <path d="M80 72l108 58 108-58v5l-108 58-108-58Z" fill="#161616" stroke="currentColor"/>
+ <g transform="matrix(1 .537 -1 .537 188 14)">
+  <use href="#peak" clip-path="url(#mainImg)"/>
+  <path d="M0 36h108M0 72h108M36 0v108M72 0v108" stroke="#161616" fill="none" stroke-width=".95" opacity=".42"/>
+ </g>
+ <path d="m152 33 36 19-36 20-36-19z" stroke="currentColor" fill="var(--stage)" stroke-dasharray="3 3"/>
+ <g class="piece">
+  <path d="m43 33 36 19 36-19v5L79 57 43 38z" fill="currentColor" stroke="currentColor"/>
+  <g transform="matrix(1 .537 -1 .537 115 -6)">
+   <use href="#peak" clip-path="url(#block)"/>
+   <rect y="36" width="36" height="36" fill="none" stroke="#161616"/>
+  </g>
+ </g>
+</g>
+</svg>
+
+    <h1>将图片拖放至此</h1>
+    <p>支持 PNG / JPG / WEBP 等常见图片格式</p>
+    <button id="open"><i data-icon="folder"></i>选择图片</button>
+    <div class="paste">或按 <kbd>Ctrl</kbd> + <kbd>V</kbd> 粘贴图片</div>
+   </div>
+   <div id="surface" hidden></div>
+   <button id="compare" hidden title="按住对比原图"><i data-icon="compare"></i>按住看原图</button>
+   <div id="drop" aria-hidden="true">
+    <div class="drop-frame"><b></b><b></b><b></b><b></b></div>
+    <div class="drop-cue" role="status">
+     <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M5 21v13h32V21M9 39h24" />
+      <path class="drop-arrow" d="M21 3v23M12 17l9 9 9-9" />
+     </svg>
+     <div><small id="dropLabel">// IMPORT IMAGE</small><strong id="dropText">松开载入图片</strong></div>
+    </div>
+   </div>
+   <div id="busy" inert aria-hidden="true"><div><strong id="phase"></strong><span id="percent"></span>
+    <div id="track"><div></div></div><button id="cancel">取消处理</button>
+   </div></div>
+  </div>
+  <footer>
+   <button id="sample" class="text"><i data-icon="play"></i>试用示例图片</button>
+   <button id="dragOut" hidden title="按住拖到聊天框或文件夹" aria-label="拖出处理后的图片">
+    <svg viewBox="0 0 18 24" fill="currentColor" aria-hidden="true"><path d="M3 3h4v4H3zm8 0h4v4h-4zM3 10h4v4H3zm8 0h4v4h-4zM3 17h4v4H3zm8 0h4v4h-4z"/></svg>
+    <span>拖出图片</span>
+   </button>
+   <span id="info" hidden></span><span class="space"></span>
+   <button class="icon" id="minus" title="缩小" aria-label="缩小"><i data-icon="minus"></i></button>
+   <button id="zoom" class="text" title="实际像素">100%</button>
+   <button class="icon" id="plus" title="放大" aria-label="放大"><i data-icon="plus"></i></button>
+   <button class="icon" id="fit" title="适应画布" aria-label="适应画布"><i data-icon="fit"></i></button>
+   <div class="divider"></div>
+   <button class="icon" id="expand" title="查看大图" aria-label="查看大图"><i data-icon="expand"></i></button>
+  </footer>
+ </section>
+ <section class="panel settings">
+  <div class="bar"><h2><span>// SETTINGS</span>处理设置</h2><span class="space"></span>
+   <button id="reset" class="text" title="恢复默认参数"><i data-icon="reset"></i>重置</button>
+  </div>
+  <div class="controls">
+   <fieldset id="options">
+    <div class="algorithms" role="group" aria-label="混淆算法">
+     <button id="standard" aria-pressed="true">标准模式</button>
+     <button id="p1" aria-pressed="false">折光专属</button>
+     <button id="social" aria-pressed="false">社交分享</button>
+    </div>
+    <div class="field">
+     <h3>处理模式</h3>
+     <div class="mode">
+      <span></span>
+      <button id="decode" aria-pressed="true"><i data-icon="unfold"></i>解混淆</button>
+      <button id="encode" aria-pressed="false"><i data-icon="shuffle"></i>混淆</button>
+     </div>
+    </div>
+    <div class="field" id="strengthBox">
+     <h3><span id="strengthLabel">解混淆强度</span><button class="mini" id="hint" title="如何选择强度？" aria-label="如何选择强度？"><i data-icon="help"></i></button></h3>
+     <div class="levels"><button>0.5</button><button aria-pressed="true">1.0</button><button>1.5</button><button>2.0</button></div>
+    </div>
+    <div class="repeat" id="repeatBox">
+      <div><h3><label for="repeat">连续处理</label></h3><p>在上一次的结果上重复操作</p></div>
+      <button id="repeat" role="switch" aria-checked="false" aria-label="连续处理"><span></span></button>
+    </div>
+    <div class="field output" id="formatBox">
+     <h3>输出格式</h3>
+     <div class="formats">
+      <button id="png" aria-pressed="true">PNG <small>无损</small></button>
+      <button id="jpg" aria-pressed="false">JPG <small>有损</small></button>
+     </div>
+     <p id="tip"><i data-icon="info"></i>建议使用 PNG，避免压缩影响还原效果。</p>
+     <div id="qualityBox" hidden><label for="quality">图片质量</label><input type="range" min="10" max="100" value="100" id="quality"><output for="quality">100%</output></div>
+    </div>
+    <div id="p1Box" hidden>
+     <h3><b id="styleCode">P2</b><span id="styleName">棱阵</span><button class="text" id="switchStyle">切换旧版 P1</button></h3>
+     <p id="p1Help"></p>
+     <div><strong>输出格式</strong><span id="outputType">PNG　无损</span></div>
+    </div>
+   </fieldset>
+   <div class="actions">
+    <button id="run" class="primary"><i data-icon="unfold"></i><span>开始解混淆</span></button>
+    <button id="save" disabled><i data-icon="download"></i>保存图片</button>
+   </div>
+  </div>
+ </section>
+</main>
+<script src="icons.js"></script>
+<script src="../preview.js"></script>
+</body>
+</html>
