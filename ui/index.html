@@ -88,13 +88,26 @@
    </div>
    <div id="surface" hidden></div>
    <button id="compare" hidden title="按住对比原图"><i data-icon="compare"></i>按住看原图</button>
-   <div id="drop" hidden>松开以载入图片</div>
-   <div id="busy" hidden><div><strong id="phase"></strong><span id="percent"></span>
+   <div id="drop" aria-hidden="true">
+    <div class="drop-frame"><b></b><b></b><b></b><b></b></div>
+    <div class="drop-cue" role="status">
+     <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M5 21v13h32V21M9 39h24" />
+      <path class="drop-arrow" d="M21 3v23M12 17l9 9 9-9" />
+     </svg>
+     <div><small id="dropLabel">// IMPORT IMAGE</small><strong id="dropText">松开载入图片</strong></div>
+    </div>
+   </div>
+   <div id="busy" inert aria-hidden="true"><div><strong id="phase"></strong><span id="percent"></span>
     <div id="track"><div></div></div><button id="cancel">取消处理</button>
    </div></div>
   </div>
   <footer>
    <button id="sample" class="text"><i data-icon="play"></i>试用示例图片</button>
+   <button id="dragOut" hidden title="按住拖到聊天框或文件夹" aria-label="拖出处理后的图片">
+    <svg viewBox="0 0 18 24" fill="currentColor" aria-hidden="true"><path d="M3 3h4v4H3zm8 0h4v4h-4zM3 10h4v4H3zm8 0h4v4h-4zM3 17h4v4H3zm8 0h4v4h-4z"/></svg>
+    <span>拖出图片</span>
+   </button>
    <span id="info" hidden></span><span class="space"></span>
    <button class="icon" id="minus" title="缩小" aria-label="缩小"><i data-icon="minus"></i></button>
    <button id="zoom" class="text" title="实际像素">100%</button>

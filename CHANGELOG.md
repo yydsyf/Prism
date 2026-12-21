@@ -2,6 +2,10 @@
 
 按官网统一后的编号整理。点击版本号查看当时的界面源码。
 
+## [1.0.2](https://github.com/yydsyf/Prism/tree/v1.0.2/ui)　预览与分享
+
+优化拖入、双击和缩放过渡。Windows 支持拖出处理结果，安卓可调用系统分享。
+
 ## [1.0.1](https://github.com/yydsyf/Prism/tree/v1.0.1/ui)　主题记忆
 
 切换深浅主题后，重新打开折光沿用上次的选择。

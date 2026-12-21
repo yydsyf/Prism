@@ -56,6 +56,19 @@ kbd{border:1px solid var(--edge);padding:1px 5px;background:var(--panel);font:60
 footer{height:54px;gap:1px;padding:0 14px;border-top:1px solid var(--rule);flex:none}
 #zoom{min-width:52px;font-variant-numeric:tabular-nums}
 #sample{color:var(--secondary)}#sample svg{width:16px}
+#dragOut{height:34px;flex:none;padding:0 13px 0 9px;font-size:13px;gap:7px;cursor:grab;touch-action:none}
+#dragOut svg{width:13px;height:17px}
+#dragOut>*{pointer-events:none}
+#dragOut:active,.exporting-file #dragOut{cursor:grabbing}
+.exporting-file #dragOut{background:var(--signal);color:var(--black)}
+#surface.can-export{cursor:grab}
+#surface.can-export img{pointer-events:auto;cursor:grab}
+#surface .departing{background:var(--stage);position:absolute;inset:0;pointer-events:none}
+#surface .departing img{pointer-events:none}
+@media(max-width:1020px){
+ #dragOut span{display:none}
+ #dragOut{width:36px;padding:0}
+}
 #info{font-size:12px;color:var(--secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 9px;min-width:0;user-select:text}
 #surface,#drop,#busy{position:absolute;inset:0;overflow:hidden}
 #surface{touch-action:none;cursor:grab}
@@ -65,8 +78,31 @@ footer{height:54px;gap:1px;padding:0 14px;border-top:1px solid var(--rule);flex:
 #compare svg{width:16px}
 .preview.full{position:fixed;inset:0;z-index:2;border:0;}
 body:has(.full){overflow:hidden}
-#busy,#drop{background:color-mix(in srgb,var(--stage) 72%, transparent);display:grid;place-items:center;z-index:3}
-#drop{border:2px dashed var(--ink);font-size:20px;color:var(--ink);pointer-events:none}
+#busy,#drop{display:grid;place-items:center;z-index:3;opacity:0;pointer-events:none;visibility:hidden;
+ transition:opacity 165ms ease,visibility 0s 165ms}
+#busy[aria-hidden=false],#drop[aria-hidden=false]{visibility:visible;opacity:1;transition:opacity 235ms ease,visibility 0s}
+#busy[aria-hidden=false]{pointer-events:auto}
+#drop{background:rgba(18,20,23,.33);backdrop-filter:blur(2.5px)}
+.dark #drop{background:rgba(8,10,13,.45)}
+#empty,#corners,#compare{transition:opacity 190ms ease}
+#stage.dragging :is(#empty,#corners,#compare){opacity:0}
+.drop-frame{position:absolute;inset:clamp(12px,2vw,22px);border:1px dashed #ffffff61;
+ transform:scale(1.04);transition:transform 170ms ease}
+.drop-frame b{position:absolute;width:24px;height:24px;border:solid #f0e96c;border-width:2px 0 0 2px}
+.drop-frame b:nth-child(1){top:-1px;left:-1px}
+.drop-frame b:nth-child(2){top:-1px;right:-1px;transform:rotate(90deg)}
+.drop-frame b:nth-child(3){bottom:-1px;right:-1px;transform:rotate(180deg)}
+.drop-frame b:nth-child(4){bottom:-1px;left:-1px;transform:rotate(270deg)}
+.drop-cue{display:flex;align-items:center;gap:17px;padding:18px 28px 18px 22px;
+ background:rgba(26,28,30,.93);color:#f4f4f1;border:1px solid #ffffff38;
+ transform:translateY(6px);opacity:0;transition:opacity 135ms ease,transform 155ms ease}
+.drop-cue svg{width:38px;height:38px;color:#f0e96c}
+.drop-cue small{display:block;font:650 10px/1.4 Saira,sans-serif;letter-spacing:.13em;font-stretch:125%;color:#bcbfc2}
+.drop-cue strong{display:block;margin-top:3px;font-size:18px;line-height:1.35;font-weight:650}
+.drop-arrow{transform:translateY(-6px);transition:transform 155ms ease}
+.dragging .drop-frame{transform:none;transition:transform 285ms var(--out)}
+.dragging .drop-cue{transform:none;opacity:1;transition:opacity 175ms ease 30ms,transform 260ms var(--out) 30ms}
+.dragging .drop-arrow{transform:none;transition:transform 240ms var(--out) 55ms}
 #busy>div{padding:24px;width:min(300px,90%);border:1px solid var(--edge);background:var(--panel);}
 #percent{float:right;font-variant-numeric:tabular-nums}
 #track{margin:20px 0;overflow:hidden}
@@ -200,9 +236,8 @@ h3{font-size:15px;font-weight:700}
 #notice::before{content:"";position:absolute;left:12px;top:11px;bottom:11px;background:var(--signal);width:13px;border:1px solid var(--black)}
 dialog{border:1px solid var(--ink)}
 dialog .bar{min-height:68px}
-#busy{background:var(--hatch) color-mix(in srgb,var(--stage) 78%,transparent)}
+#busy{background:rgba(16,18,21,.37)}
 #busy>div{border-color:var(--ink)}
-#drop{background:var(--signal);color:var(--black);font-weight:700}
 ::view-transition-old(root){animation:none}
 @media(prefers-reduced-motion:no-preference){
  html:not(.keys) #save.flash:enabled:not(:hover)::before{content:"";position:absolute;inset:0;background:var(--signal);opacity:.45;z-index:-1;animation:done 380ms var(--both)}
