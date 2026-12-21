@@ -29,7 +29,7 @@ header{height:var(--header)}
 .subtitle{margin-left:10px;padding-left:17px;border-left:1px solid var(--edge);color:var(--secondary);font-size:14px;letter-spacing:.6px}
 .space{flex:1}
 .offline{color:var(--muted);font-size:13px;gap:6px;padding-right:21px;border-right:1px solid var(--edge);margin-right:9px}
-.offline svg{color:white;width:17px}
+.offline svg{color:currentColor;width:17px}
 #help{margin-right:-7px}
 #logs{position:relative}#logs b{position:absolute;width:6px;height:6px;top:5px;right:6px;background:var(--signal)}
 main{display:grid;grid-template-columns:minmax(0,1fr) clamp(332px,29vw,386px);gap:var(--gap);padding:clamp(20px,3.6vh,40px) 0;height:calc(100dvh - var(--header));min-height:695px}
@@ -178,16 +178,17 @@ pre{margin:0 0 24px;max-height:45vh;overflow:auto;white-space:pre-wrap;overflow-
 @media(max-width:365px){#sample svg,.offline{display:none}#restore,#sample{padding:0 4px}}
 
 body{font-variant-numeric:tabular-nums;font-stretch:112%}
-header{background:var(--black);border-bottom:0;color:#fff;position:relative}
+header{background:var(--panel);border-bottom:1px solid var(--rule);color:var(--ink);position:relative}
+.dark header{background:var(--black)}
 header::before{position:absolute;content:"";inset:0 0 auto;height:3px;background:linear-gradient(90deg,#ff00f0 0 33.33%,var(--signal) 33.33% 66.66%,#00ffa2 66.66%)}
 .head{padding-top:3px;gap:10px}
 .brand{font-size:18px;letter-spacing:0}
 .brand b{font-weight:850;font-size:22px;font-stretch:125%;letter-spacing:.055em;line-height:1}
 .brand svg{width:36px;height:36px}
-.subtitle,.offline{color:#cdcdca;border-color:#515151}
+.subtitle,.offline{color:var(--secondary);border-color:var(--edge)}
 .subtitle{font-size:13px;letter-spacing:0}
-.head button{color:white}
-#help{margin-right:0;padding:0 14px;background:#e5e5e1;color:var(--black);font-weight:700}
+.head button{color:var(--ink)}
+#help{margin-right:0;padding:0 14px;background:var(--ink);color:var(--panel);font-weight:700}
 button{font-stretch:112%;position:relative;isolation:isolate;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%);font-weight:650;transition:color 130ms ease,background-color 130ms ease}
 button:focus-visible,input:focus-visible{outline:2px dashed currentColor;outline-offset:-4px}
 button:active:enabled:not(#compare){transform:translateY(1px)}
@@ -305,3 +306,35 @@ dialog .bar{min-height:68px}
 @media(pointer:coarse){.algorithms button{height:44px}}
 .keys .algorithms button::after{transition:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}#postcard .piece,#postcard .plate{transform:none!important}button:active:enabled:not(#compare){transform:none}#postcard .piece>path{opacity:1!important}}
+
+/* Desktop frame. The host owns the thin grip along the top edge. */
+.window-tools,.restore{display:none}
+[data-desktop-theme] header{position:sticky;top:0;z-index:3;app-region:drag;-webkit-app-region:drag}
+[data-desktop-theme] header::before{display:none}
+[data-desktop-theme] .head{width:100%;padding:0 0 0 max(var(--outer),calc((100% - 1440px)/2))}
+[data-desktop-theme] header button,.window-tools{app-region:no-drag;-webkit-app-region:no-drag}
+[data-desktop-theme] .window-tools{display:flex;align-self:stretch;align-items:center;margin-left:8px}
+.window-tools::before{content:"";height:20px;width:1px;margin-right:8px;background:var(--edge)}
+.window-tools button{padding:0;width:46px;height:100%;background:transparent;clip-path:none;cursor:default}
+.window-tools svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.3}
+#winMax svg{stroke-width:1.2}
+.maximized #winMax .restore{display:block}
+.maximized #winMax .maximize{display:none}
+.window-tools button:enabled::before{display:none}
+[data-desktop-theme] .preview.full{top:var(--header);height:calc(100dvh - var(--header))}
+@media(hover:hover){
+ [data-desktop-theme] .window-tools button:enabled:hover{color:var(--ink);background:var(--hover)}
+ [data-desktop-theme] #winClose:enabled:hover{color:white;background:#c42b36}
+}
+@media(max-width:1040px){
+ [data-desktop-theme] .head{gap:5px}
+ [data-desktop-theme] .offline{display:none}
+}
+@media(max-width:650px){
+ [data-desktop-theme] .brand b,[data-desktop-theme] .window-tools::before{display:none}
+ [data-desktop-theme] .window-tools{margin:0}
+ .window-tools button{width:36px}
+}
+
+a.brand{color:inherit;text-decoration:none;min-height:44px}
+a.brand:focus-visible{outline:2px solid currentColor;outline-offset:2px}
