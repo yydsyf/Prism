@@ -289,6 +289,18 @@ dialog .bar{min-height:68px}
 .algorithms button[aria-pressed=true]::after{transform:scaleX(1)}
 #exclusiveBox{border-top:1px solid var(--rule);padding-top:var(--pad)}
 .prism-sign{display:block;width:94px;height:22px;color:var(--ink)}
+@media(prefers-reduced-motion:no-preference){
+ .prism-sign path:first-child{animation:sign-rise 250ms var(--out) backwards}
+ .prism-sign path:nth-child(2){animation:sign-divider 150ms 125ms var(--out) backwards}
+ /* The leading block travels farthest. All three start at the logo's right edge. */
+ .prism-sign path:nth-child(n+3){animation:sign-slide 300ms var(--out) var(--delay) backwards}
+ .prism-sign path:nth-child(5){--start:-56px;--delay:150ms}
+ .prism-sign path:nth-child(4){--start:-41px;--delay:230ms}
+ .prism-sign path:nth-child(3){--start:-26px;--delay:300ms}
+}
+@keyframes sign-rise{from{opacity:0;transform:translateY(8px)}}
+@keyframes sign-divider{from{opacity:0}}
+@keyframes sign-slide{from{opacity:0;transform:translateX(var(--start))}}
 #exclusiveBox p{margin:10px 0 var(--pad);line-height:1.8;color:var(--secondary)}
 #exclusiveBox div{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--rule);padding-top:var(--pad)}
 #exclusiveBox div span{font-size:13px;font-weight:650}
