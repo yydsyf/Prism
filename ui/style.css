@@ -120,6 +120,8 @@ fieldset{margin:0;border:0;padding:0;min-width:0;display:flex;flex-direction:col
 .levels button,.formats button{flex:1}
 .levels button{font-size:16px;font-weight:700}
 .formats button{font-weight:600;gap:7px}
+/* Center the visible PNG lettering, independent of the selected corner mark. */
+#png > :is(span,small){position:relative;left:1.25px}
 small{font-size:12px;font-weight:400;color:var(--muted)}
 .levels button[aria-pressed=true],.formats button[aria-pressed=true]{background:var(--signal);color:var(--black);}
 [aria-pressed=true] small{color:inherit}
@@ -213,12 +215,16 @@ h1{font-size:25px;font-weight:800;letter-spacing:0}
 #empty p{font-size:13px;font-weight:500}
 #open{background:var(--ink);color:var(--panel);height:46px;min-width:190px;font-size:15px;font-weight:700}
 #sample{font-weight:600}
-.mode{background:none;gap:3px;padding:0;height:var(--control);isolation:isolate}
-.mode span{inset:0 auto 0 0;width:calc(50% - 1.5px);clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%);background:var(--ink);z-index:-1}
+.mode{background:none;gap:0;padding:0;height:var(--control);isolation:isolate}
+.mode span{inset:0 auto 0 0;width:50%;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%);background:var(--ink);z-index:-1}
 .mode::before{content:"";position:absolute;inset:0;background:var(--hover);clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%);z-index:-2}
-.mode.alt span{transform:translateX(calc(100% + 3px))}
+
 .mode button[aria-pressed=true]{color:var(--panel)}
-.mode button{color:var(--secondary);font-weight:700}
+.mode button{color:var(--secondary);font-weight:700;gap:6px}
+/* Center the icon and label optically within each equal half. */
+.mode :is(#decode,#encode){padding-block-end:.5px}
+#decode>svg{margin-inline-start:-.25em}
+#encode>svg{margin-inline-start:-.42em}
 .formats button{font-size:16px;font-stretch:125%;font-weight:750}
 .formats button[aria-pressed=true]::after,.levels button[aria-pressed=true]::after{content:"";width:6px;height:6px;background:var(--black);position:absolute;top:4px;left:4px}
 h3{font-size:15px;font-weight:700}
@@ -398,3 +404,21 @@ html[data-direction=encode] #empty #postcard .piece>path{opacity:1}
 @media(max-width:600px){.direction{gap:6px}.direction svg{width:30px;height:30px}.direction b{font-size:15px}}
 @media(max-width:370px){#restore{font-size:0;gap:0}.direction svg{width:26px;height:26px}#run span{font-size:13px}}
 button#autoLevel{font-size:13px;padding:0 2px} .levels:has(#autoLevel:not([hidden])){gap:5px} .levels button.suggested{box-shadow:inset 0 0 0 2px var(--dir)}
+
+/* Chinese glyphs sit above the Saira line center. Keep the icon on its original axis. */
+:is(#decode,#encode,#run,#save,#open,#help,#restore,#swap,#reset,#sample,#compare){
+  --label-offset:1px;
+  padding-block-start:var(--label-offset)
+}
+:is(#decode,#encode,#run,#save,#open,#help,#restore,#swap,#reset,#sample,#compare)>svg{
+  margin-block-end:var(--label-offset)
+}
+@media(pointer:fine){
+  :is(#run,#save){--label-offset:1.5px}
+  .actions button:enabled::after{top:calc(50% - 5px)}
+}
+/* Account for pixel rounding at Windows 125% scaling. */
+@media(pointer:fine) and (resolution:1.25dppx){
+  :is(#run,#save){--label-offset:1.25px}
+  :is(#run,#save)>svg{margin-block-end:.5px}
+}
