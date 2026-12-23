@@ -301,7 +301,7 @@ dialog .bar{min-height:68px}
 @keyframes sign-rise{from{opacity:0;transform:translateY(8px)}}
 @keyframes sign-divider{from{opacity:0}}
 @keyframes sign-slide{from{opacity:0;transform:translateX(var(--start))}}
-#exclusiveBox p{margin:10px 0 var(--pad);line-height:1.8;color:var(--secondary)}
+#exclusiveBox p{margin:10px 0 var(--pad);line-height:1.8;white-space:pre-line;min-height:3.6em;min-height:2lh;color:var(--secondary)}
 #exclusiveBox div{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--rule);padding-top:var(--pad)}
 #exclusiveBox div span{font-size:13px;font-weight:650}
 
