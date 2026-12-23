@@ -423,7 +423,7 @@ sealed partial class Studio : Form {
         }
         using(var dest=File.Create(Path.Combine(Prism.TestDir,"window.png")))
             await core.CapturePreviewAsync(CoreWebView2CapturePreviewImageFormat.Png,dest);
-        foreach(string id in new[]{"social","sample","run","dragOut","decode","run","dragOut","clear",
+        foreach(string id in new[]{"social","encode","sample","run","dragOut","decode","run","dragOut","clear",
             "standard","sample","run","dragOut","save"}) {
             if(id=="dragOut"){
                 await Task.Delay(280);

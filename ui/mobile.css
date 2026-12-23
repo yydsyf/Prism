@@ -11,7 +11,7 @@ body{font-stretch:110%}
 #compare{transform:translateX(-50%);translate:none;bottom:10px;min-height:35px}
 #notice{bottom:74px;font-size:13px}
 #surface img{image-rendering:auto}
-#stage::before,#stage::after{opacity:.10}
+
 #busy{background-color:rgba(120,120,120,.65)}
 #busy>div{padding:14px 20px}
 #track{margin:12px 0}

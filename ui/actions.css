@@ -1,0 +1,99 @@
+.mode{height:72px;flex:none;isolation:isolate;--notch:10px}
+.mode button:is(#encode,#decode){
+ padding:0;display:grid;grid-template-columns:24px auto;
+ grid-template-rows:auto auto;align-content:center;justify-content:center;
+ text-align:left;gap:4px 9px;line-height:1.2;clip-path:none;
+}
+.mode button:is(#encode,#decode)>svg{margin:0;width:21px;height:21px;grid-row:1/3;align-self:center;justify-self:center;stroke-width:2}
+.mode strong{font-size:16px;letter-spacing:.02em}
+.mode small{font-size:11px;font-weight:500;color:inherit}
+.mode button[aria-pressed=false]{color:var(--secondary)}
+.mode button[aria-pressed=false] small{color:var(--muted)}
+.mode button:focus-visible{outline-offset:-5px}
+.mode span{transition:transform .25s var(--both),background-color .18s ease}
+.algorithms{margin:0}
+.algorithms button{height:38px;font-size:14px}
+.algorithms button[aria-pressed=true]::after{background:var(--ink);height:2px}
+.formats button:is(#png,#jpg){display:inline-flex;align-items:center;gap:6px;font-stretch:112%;font-size:15px}
+.formats button#png>*{left:0}
+.formats button small{font-size:12px}
+#strengthBox h3{gap:6px}
+.levels button{font-size:15px}
+.levels #autoLevel{font-size:13px}
+#stepHint{font-size:12px;font-weight:500;line-height:1.55;display:flex;align-items:center;gap:8px;min-height:22px;color:var(--secondary);grid-column:1/-1}
+#stepHint:before{content:'';width:7px;height:7px;background:var(--dir);flex:none;box-shadow:inset 0 0 0 1px #0002}
+.actions{grid-template-columns:minmax(0,1fr);gap:9px}
+.actions.dual{grid-template-columns:repeat(2,minmax(0,1fr))}
+.actions.dual button:enabled::after{display:none}
+.actions.dual button{font-size:14px;padding-inline:5px;gap:6px}
+.actions #save.ready:enabled{background:var(--dir);color:var(--black)}
+.actions #run:disabled{background:var(--hover);color:var(--muted)}
+.settings .bar:before{background:var(--dir)}
+#repeatBox p{font-size:12px}
+#repeat{flex:none}
+#options{gap:clamp(14px,2.3vh,25px)}
+#formatBox{padding-top:16px}
+.controls{gap:16px}
+#tip{line-height:1.5}
+.preview .bar .text{gap:6px}
+@media(min-width:800px) and (max-height:800px){
+ #options{gap:12px}.mode{height:64px}.controls{gap:8px;padding-block:15px}
+ #formatBox{padding-top:12px}
+}
+@media(max-width:799px),(max-height:700px){
+ #options{gap:9px}
+ .mode{height:58px}
+ .mode strong{font-size:14px}
+ .mode button:is(#encode,#decode){gap:3px 6px}
+ .mode button:is(#encode,#decode)>svg{width:17px;height:17px}
+ #formatBox{padding-top:0}
+ .controls{gap:8px}
+ .actions{gap:5px}
+ #stepHint{font-size:11px;min-height:18px}
+ .formats button:is(#png,#jpg){font-size:13px;gap:4px}
+ .formats button small{font-size:10px}
+ #repeatBox p{font-size:11px}
+ .levels button,.levels #autoLevel{font-size:13px}
+}
+@media(pointer:coarse) and (max-width:799px){
+ .touch-web #options{gap:7px}
+ .touch-web[data-tool-size] .preview:not(.full){height:clamp(224px,calc(var(--phone-height) - 456px),420px)}
+ .algorithms button{height:40px}
+ .direction b{font-size:14px}
+ .actions button{height:46px}
+ .actions.dual button{font-size:13px}
+ .settings .bar{height:38px}
+}
+@media(max-width:365px){
+ .mode small{font-size:10px}
+ .mode button:is(#encode,#decode){gap:3px 4px}
+ .direction b{font-size:13px}
+ #repeatBox p{font-size:10px}
+ .actions.dual button{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.mode span{transition:none}}
+.brand{white-space:nowrap}
+@media(max-width:620px){
+ #strengthLabel{white-space:nowrap}
+ #notice{top:60px;bottom:auto;max-width:90vw}
+}
+.levels button,.levels #autoLevel{flex:1 1 0;padding-inline:0;min-width:0}
+@media(max-width:365px){.levels button,.levels #autoLevel{font-size:12px}}
+@media(max-width:370px){
+  #restore{font-size:11px;gap:3px;white-space:nowrap}
+  #restore>svg{display:none}
+}
+
+/* Fixed topography. One soft crest crosses neighboring elevations. */
+.contourMap{position:absolute;width:60%;height:65%;pointer-events:none;z-index:-1;stroke:var(--ink)}
+.contourMap-a{right:-5%;top:-4%}
+.contourMap-b{left:-3%;bottom:-5%}
+.contourMap path{opacity:.105}
+#stage:has(#surface:not([hidden])) .contourMap{display:none}
+@media(prefers-reduced-motion:no-preference){
+  .contourMap path{animation:contourLight 9s ease-in-out infinite;animation-delay:var(--phase)}
+}
+@keyframes contourLight{
+  0%,32%,100%{opacity:.095}
+  16%{opacity:.34}
+}

@@ -14,15 +14,21 @@ The interface is in Chinese. Use the button colors and labels below to choose th
 
 1. **Choose a direction.** Select yellow **混淆** to scramble an original image or mint green **解混淆** to restore one.
 2. **Choose a mode.** If you're restoring an image, use the same mode as the sender.
-3. **Load an image.** Click **选择图片** to choose a file, or **试用示例图片** to try the built-in sample.
-4. **Run and save.** Click **生成混淆图** to scramble or **还原为原图** to restore. Check the preview, then select **保存图片** to save the result.
+3. **Load an image.** Choose an original or a scrambled image, or try the sample below the preview.
+4. **Run and save.** Check the result before saving.
 
 | Mode | When to use it | Sharing tips |
 | --- | --- | --- |
-| Standard · 标准模式 | Sending the file unchanged or working with compatible tools | Send the PNG as a file. If **自动** (Auto) can't identify the strength, ask the sender which setting they used and how many times they applied it. |
+| Standard · 标准模式 | Sending the file unchanged or working with compatible tools | Send the PNG as a file. If **自动** (Auto) can't identify the strength, it defaults to 1.0. Check with the sender if the result looks wrong. |
 | PRISM · 折光专属 | Sharing through platforms that may recompress images | Keep the strips along the top and bottom intact. Compression or resizing can reduce detail. Cropping may prevent recovery. |
 
 Keep the original if you need an exact copy. **Image scrambling is no substitute for encryption.** Avoid using it for confidential files.
+
+## Android home screen widgets · v1.2.18
+
+Long-press the home screen, open Widgets and choose PRISM. The compact widget opens Standard mode. The wider widget also offers PRISM Exclusive. Tap an action to pick an image. Both layouts follow the system theme. Screenshots are from an emulator.
+
+<img src="assets/satin-light.png" width="42%" alt="PRISM · light"> <img src="assets/satin-dark.png" width="42%" alt="PRISM · dark">
 
 ## Platforms
 

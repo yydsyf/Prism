@@ -21,12 +21,60 @@ import java.io.*;
 public final class PrismActivity extends Activity {
     private static final String HOME = "https://prism.invalid/index.html";
     private static final int PICK=1, CREATE=2;
+        private boolean ready;
+    private String shortcut,picking,selectedRoute;
+    @Override protected void onSaveInstanceState(Bundle state){
+        super.onSaveInstanceState(state);
+        state.putString("picking",picking);
+    }
+    private volatile Uri chosen;
+    @Override protected void onNewIntent(Intent intent){
+        super.onNewIntent(intent);
+        shortcut=PrismWidget.route(intent);
+        dispatchShortcut();
+    }
+    private void dispatchShortcut(){
+        if(ready&&selectedRoute!=null){
+            script("openWidgetRoute('"+selectedRoute+"')");
+            selectedRoute=null;
+            return;
+        }
+        if(!ready || shortcut==null)return;
+        String route=shortcut;
+        shortcut=null;
+        if(fileListener!=null||picking!=null||chosen!=null)return;
+        web.evaluateJavascript("canOpenWidget()",answer->{
+            if(!"true".equals(answer)||isFinishing()||web==null||picking!=null)return;
+            picking=route;
+            Intent pick=new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("image/*");
+            try{startActivityForResult(pick,3);}
+            catch(RuntimeException ex){
+                try{startActivityForResult(pick.setAction(Intent.ACTION_GET_CONTENT),3);}
+                catch(RuntimeException e){picking=null;toast("没有可用的图片选择器");}
+            }
+        });
+    }
+    private synchronized WebResourceResponse selectedImage(){
+        Uri uri=chosen;chosen=null;
+        if(uri!=null)try{
+            String mime=getContentResolver().getType(uri);
+            java.util.Map<String,String> headers=new java.util.HashMap<>();
+            headers.put("Cache-Control","no-store");
+            try(android.database.Cursor c=getContentResolver().query(uri,new String[]{android.provider.OpenableColumns.DISPLAY_NAME},null,null,null)){
+                if(c!=null&&c.moveToFirst()&&!c.isNull(0))headers.put("X-Image-Name",Uri.encode(c.getString(0)));
+            }catch(RuntimeException ignored){}
+            return new WebResourceResponse(mime!=null&&mime.startsWith("image/")?mime:"application/octet-stream",null,200,"OK",headers,getContentResolver().openInputStream(uri));
+        }catch(Exception ignored){}
+        return new WebResourceResponse("text/plain","utf-8",404,"Not found",null,new ByteArrayInputStream(new byte[0]));
+    }
+
     private WebView web;
     private ValueCallback<Uri[]> fileListener;
     private final Export export = new Export();
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
+        if(state==null)shortcut=PrismWidget.route(getIntent());else picking=state.getString("picking");
         FrameLayout frame = new FrameLayout(this);
         frame.setBackgroundColor(0xff161616);
         if (Build.VERSION.SDK_INT >= 30) {
@@ -53,8 +101,10 @@ public final class PrismActivity extends Activity {
         web.addJavascriptInterface(new AndroidUpdate(this,web),"PrismUpdates");
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
         web.setWebViewClient(new WebViewClient(){
+            @Override public void onPageFinished(WebView view,String url){if(HOME.equals(url)){ready=true;dispatchShortcut();}}
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest r){return true;}
             @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest r) {
+                if(!r.isForMainFrame() && "https://prism.invalid/selected".equals(r.getUrl().toString()))return selectedImage();
                 if(r.isForMainFrame() && HOME.equals(r.getUrl().toString())) {
                     try {return new WebResourceResponse("text/html","utf-8",getAssets().open("index.html"));}
                     catch(IOException ignored){}
@@ -85,6 +135,14 @@ public final class PrismActivity extends Activity {
         super.onActivityResult(req,status,data);
         Uri uri = status==RESULT_OK && data!=null ? data.getData() : null;
         if(uri!=null && !"content".equals(uri.getScheme()))uri=null;
+        if(req==3){
+            String route=picking;picking=null;
+            if(uri!=null&&route!=null){
+                chosen=uri;
+                selectedRoute=route;dispatchShortcut();
+            }
+            return;
+        }
         if(req==PICK && fileListener!=null){
             fileListener.onReceiveValue(uri==null?null:new Uri[]{uri});
             fileListener=null;

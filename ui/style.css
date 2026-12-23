@@ -202,11 +202,6 @@ button.mini{clip-path:none}
 h2{align-items:flex-start;flex-direction:column;gap:3px;font-weight:800;line-height:1.2;font-size:19px;letter-spacing:0}
 h2 span{font:700 10px/1.2 Saira,sans-serif;font-stretch:125%;letter-spacing:.14em;color:var(--muted)}
 .bar button,footer button{font-weight:600}
-#stage::before,#stage::after{content:"";position:absolute;width:60%;height:65%;opacity:.095;background:no-repeat center/100% 100%;pointer-events:none;z-index:-1}
-#stage::before{left:-3%;bottom:-5%;background-image:url('../assets/contour-b.svg')}
-#stage::after{right:-5%;top:-4%;background-image:url('../assets/contour-a.svg')}
-.dark #stage::before,.dark #stage::after{filter:invert(1)}
-#stage:has(#surface:not([hidden]))::after,#stage:has(#surface:not([hidden]))::before{display:none}
 #postcard{width:clamp(245px,40vh,385px);height:auto;margin-bottom:19px;cursor:pointer}
 
 #postcard .direction-accent{transition:fill 220ms var(--both)}
