@@ -4,6 +4,9 @@ body{font-stretch:110%}
 #empty{padding:0}
 #empty p{order:3;font-size:11px;margin:10px 0 0}
 #open{background:var(--signal);color:var(--black);height:44px}
+.touch-web #open{background:var(--ink);color:var(--panel)}
+.touch-web #open:enabled:active{opacity:.84}
+.touch-web :is(#restore,#clear){touch-action:manipulation}
 #open:active,.actions button:active:enabled{background:var(--ink);color:var(--panel)}
 #compare{transform:translateX(-50%);translate:none;bottom:10px;min-height:35px}
 #notice{bottom:74px;font-size:13px}
